@@ -12,22 +12,26 @@ pipeline{
             
         }
 
-        stage("NPM Deps audit"){
-            steps{
-                sh '''
-                    npm audit --audit-level=critical
-                    echo $?
-                '''
-            }
-        }
+        stage("Deps Check"){
+            parallel{
+                stage("NPM Deps audit"){
+                    steps{
+                        sh '''
+                            npm audit --audit-level=critical
+                            echo $?
+                        '''
+                    }
+                }
 
-        stage("OWASP Deps Check"){
-            steps {
-                dependecyCheck addittionalArguments: '''
-                    --scan \'./\'
-                    --out \'./\'
-                    --format \'ALL\'
-                    --prettyPrint''', odcIntallation: 'OWASP-depCheck-13'
+                stage("OWASP Deps Check"){
+                    steps {
+                        dependecyCheck addittionalArguments: '''
+                            --scan \'./\'
+                            --out \'./\'
+                            --format \'ALL\'
+                            --prettyPrint''', odcIntallation: 'OWASP-depCheck-13'
+                    }
+                }
             }
         }
     }
