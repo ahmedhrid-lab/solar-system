@@ -30,6 +30,7 @@ pipeline{
                             --out \'./\'
                             --format \'ALL\'
                             --prettyPrint''', odcInstallation: 'OWASP-depCheck-13'
+                        dependencyCheckPublisher failedTotalCritical: 1, pattern: 'dependency-check-report.xml', stopBuild: true
                     }
                 }
             }
