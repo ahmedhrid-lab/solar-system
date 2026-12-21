@@ -20,6 +20,16 @@ pipeline{
                 '''
             }
         }
+
+        stage("OWASP Deps Check"){
+            steps {
+                dependecyCheck addittionalArguments: '''
+                    --scan \'./\'
+                    --out \'./\'
+                    --format \'ALL\'
+                    --prettyPrint''', odcIntallation: 'OWASP-depCheck-13'
+            }
+        }
     }
     
 }
